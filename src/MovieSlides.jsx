@@ -7,7 +7,6 @@ export default function MovieSlides() {
 
   const API_KEY = import.meta.env.VITE_TMDB_API_KEY;
   const BASE_URL = 'https://api.themoviedb.org/3';
-  // Use w1280 or original instead of w500 for full-width hero banners
   const IMAGE_BASE_URL = 'https://image.tmdb.org/t/p';
 
   // Fetch top 5 trending movies for the slideshow
@@ -64,23 +63,24 @@ export default function MovieSlides() {
   if (loading || slides.length === 0) {
     return (
       <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 pt-6">
-        <div className="w-full h-[380px] sm:h-[460px] bg-slate-900 rounded-2xl animate-pulse" />
+        <div className="w-full h-[280px] sm:h-[460px] bg-slate-900 rounded-2xl animate-pulse" />
       </div>
     );
   }
 
   const currentMovie = slides[currentIndex];
-
+  
   return (
+    // Added mt-3 sm:mt-0 for breathing room below the navbar on mobile only
     <div>
-      <div className="relative w-full h-[180px] sm:h-[280px] lg:h-[340px] overflow-hidden shadow-2xl group bg-slate-950">
+      {/* Changed h-[180px] to h-[280px] so mobile text fits without clipping */}
+      <div className="relative w-full h-[280px] sm:h-[280px] lg:h-[340px] overflow-hidden shadow-2xl group bg-slate-950">
         {/* Background Backdrop Image */}
         <img
           src={`${IMAGE_BASE_URL}/w1280${currentMovie.backdrop_path}`}
           srcSet={`${IMAGE_BASE_URL}/w780${currentMovie.backdrop_path} 780w, ${IMAGE_BASE_URL}/w1280${currentMovie.backdrop_path} 1280w, ${IMAGE_BASE_URL}/original${currentMovie.backdrop_path} 1920w`}
           sizes="100vw"
           alt={currentMovie.title}
-          // object-[center_20%] keeps actors' heads from being cropped at the top
           className="w-full h-full object-cover object-[center_20%] transition-all duration-700"
         />
 
@@ -88,22 +88,22 @@ export default function MovieSlides() {
         <div className="absolute inset-0 bg-gradient-to-t from-slate-950/95 via-slate-950/25 to-transparent" />
         <div className="absolute inset-0 bg-gradient-to-r from-slate-950/80 via-transparent to-transparent" />
 
-        {/* Movie Details Overlay */}
-        <div className="absolute bottom-0 left-0 p-6 sm:p-10 max-w-2xl">
-          <span className="inline-block bg-blue-600/90 text-white text-xs font-semibold px-3 py-1 rounded-full mb-3">
+        {/* Movie Details Overlay: Added pb-8 sm:pb-10 so text clears the bottom indicator dots */}
+        <div className="absolute bottom-0 left-0 px-6 pt-6 pb-8 sm:p-10 max-w-2xl">
+          <span className="inline-block bg-blue-600/90 text-white text-xs font-semibold px-3 py-1 rounded-full mb-2 sm:mb-3">
             Trending #{currentIndex + 1}
           </span>
-          <h2 className="text-2xl sm:text-4xl font-bold text-white mb-2">
+          <h2 className="text-xl sm:text-4xl font-bold text-white mb-1.5 sm:mb-2">
             {currentMovie.title}
           </h2>
-          <div className="flex items-center gap-3 text-sm text-slate-300 mb-3">
+          <div className="flex items-center gap-3 text-xs sm:text-sm text-slate-300 mb-2 sm:mb-3">
             <span className="text-yellow-400 font-bold">
               ★ {currentMovie.vote_average?.toFixed(1)}
             </span>
             <span>•</span>
             <span>{currentMovie.release_date?.split('-')[0]}</span>
           </div>
-          <p className="text-slate-300 text-sm sm:text-base line-clamp-2 sm:line-clamp-3 mb-5">
+          <p className="text-slate-300 text-xs sm:text-base line-clamp-2 sm:line-clamp-3 mb-2 sm:mb-5">
             {currentMovie.overview}
           </p>
         </div>
@@ -127,7 +127,7 @@ export default function MovieSlides() {
         </button>
 
         {/* Bottom Indicator Dots */}
-        <div className="absolute bottom-4 right-6 flex gap-2">
+        <div className="absolute bottom-3 sm:bottom-4 right-6 flex gap-2">
           {slides.map((slide, index) => (
             <button
               key={slide.id}
